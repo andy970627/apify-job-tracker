@@ -1,0 +1,69 @@
+{
+    "title": "ATS Job Change Tracker input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "companies": {
+            "title": "Companies",
+            "type": "array",
+            "description": "One company per line. Use greenhouse:<board>, lever:<site>, ashby:<board>, or paste the careers page URL (boards.greenhouse.io/..., jobs.lever.co/..., jobs.ashbyhq.com/...).",
+            "editor": "stringList",
+            "prefill": ["greenhouse:stripe", "ashby:ashby", "lever:leverdemo"]
+        },
+        "outputMode": {
+            "title": "Output",
+            "type": "string",
+            "description": "\"Only changes\" returns jobs that are new or closed since the previous run. \"All jobs\" returns every open job (with its status) plus jobs that closed.",
+            "editor": "select",
+            "enum": ["changes", "all"],
+            "enumTitles": ["Only changes (new + closed)", "All jobs"],
+            "default": "changes"
+        },
+        "skipBaselineOutput": {
+            "title": "Don't output jobs on the first run",
+            "type": "boolean",
+            "description": "On the first run for a company there is nothing to compare with, so every job counts as new. Turn this on to only record the starting point (you pay the per-company fee, not the per-job fee) and get real changes from the next run.",
+            "default": false
+        },
+        "keywords": {
+            "title": "Title keywords",
+            "type": "array",
+            "description": "Only output jobs whose title contains one of these words (case-insensitive). Leave empty for all jobs.",
+            "editor": "stringList",
+            "sectionCaption": "Filters"
+        },
+        "departments": {
+            "title": "Departments or teams",
+            "type": "array",
+            "description": "Only output jobs whose department or team contains one of these words.",
+            "editor": "stringList"
+        },
+        "locations": {
+            "title": "Locations",
+            "type": "array",
+            "description": "Only output jobs whose location contains one of these words, e.g. \"London\" or \"Germany\".",
+            "editor": "stringList"
+        },
+        "remoteOnly": {
+            "title": "Remote jobs only",
+            "type": "boolean",
+            "default": false
+        },
+        "includeDescription": {
+            "title": "Include job description",
+            "type": "boolean",
+            "description": "Add the plain-text job description. E-mail addresses and phone numbers are removed.",
+            "default": false,
+            "sectionCaption": "Advanced"
+        },
+        "stateStoreName": {
+            "title": "Tracker name",
+            "type": "string",
+            "description": "Name of the key-value store that remembers what each company had last time. Use different names to run separate trackers with separate histories.",
+            "editor": "textfield",
+            "default": "job-tracker-state",
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
+        }
+    },
+    "required": ["companies"]
+}

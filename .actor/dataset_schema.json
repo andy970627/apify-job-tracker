@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Job changes",
+            "transformation": {
+                "fields": ["status", "company", "title", "department", "location", "isRemote", "employmentType", "url", "firstSeenAt", "closedAt"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "status": {"label": "Status", "format": "text"},
+                    "company": {"label": "Company", "format": "text"},
+                    "title": {"label": "Title", "format": "text"},
+                    "department": {"label": "Department", "format": "text"},
+                    "location": {"label": "Location", "format": "text"},
+                    "isRemote": {"label": "Remote", "format": "boolean"},
+                    "employmentType": {"label": "Type", "format": "text"},
+                    "url": {"label": "Link", "format": "link"},
+                    "firstSeenAt": {"label": "First seen", "format": "date"},
+                    "closedAt": {"label": "Closed", "format": "date"}
+                }
+            }
+        }
+    }
+}
