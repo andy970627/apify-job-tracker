@@ -59,7 +59,7 @@ One row per job:
 
 ## Pricing
 
-Pay per event: a small fee for each company checked and a fee for each job row returned. See the Pricing tab for current prices. In *Only changes* mode you pay only for jobs that changed, so a daily check of a stable company costs very little. If your maximum cost per run is reached, the run stops cleanly and the remaining changes are reported on the next run, so nothing is lost.
+Pay per event: a small fee for each company checked and a fee for each job row returned. See the Pricing tab for current prices. In *Only changes* mode you pay only for jobs that changed, so a daily check of a stable company costs very little. If your maximum cost per run is reached, the run stops cleanly. Rows already delivered are not charged again: the next run continues with exactly the rows that were cut off, so nothing is lost or paid twice.
 
 ## Data sources and terms
 
@@ -71,5 +71,5 @@ Only jobs that the companies publish publicly are read. No personal data is coll
 
 ## Limits
 
-- Up to 500 companies per run, 5 boards fetched in parallel.
+- Up to 500 companies per run, 5 boards fetched in parallel. A run of 10 companies (about 1,500 jobs) takes a few seconds at 256 MB.
 - Workday, SmartRecruiters and other ATSs are not supported yet. Tell us in Issues which ones you need.

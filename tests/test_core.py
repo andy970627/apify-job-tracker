@@ -117,3 +117,17 @@ def test_summarize():
     ])
     assert s['totals'] == {'open': 2, 'new': 1, 'closed': 1}
     assert s['byDepartment']['(none)']['closed'] == 1
+
+
+def test_partial_state_reports_only_undelivered_rows_next_time():
+    from src.diff import partial_state
+
+    _, state, _ = diff_jobs([_job('1'), _job('2')], None, 'T1')
+    items, new_state, _ = diff_jobs([_job('2'), _job('3'), _job('4')], state, 'T2')
+    out = [i for i in items if i['status'] in ('new', 'closed')]  # 3, 4 new; 1 closed
+    assert [i['jobId'] for i in out] == ['3', '4', '1']
+
+    saved = partial_state(new_state, state, out[1:])  # only job 3 was delivered
+    nxt, _, _ = diff_jobs([_job('2'), _job('3'), _job('4')], saved, 'T3')
+    changes = {i['jobId']: i['status'] for i in nxt if i['status'] != 'open'}
+    assert changes == {'4': 'new', '1': 'closed'}

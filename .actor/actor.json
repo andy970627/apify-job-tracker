@@ -5,7 +5,11 @@
     "description": "Monitor company careers pages on Greenhouse, Lever and Ashby. Each run returns only new and closed job postings since the last run, plus hiring counts per department. Uses the official public job-board APIs.",
     "version": "0.1",
     "buildTag": "latest",
+    "defaultMemoryMbytes": 256,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 1024,
     "input": "./input_schema.json",
+    "output": "./output_schema.json",
     "storages": {
         "dataset": "./dataset_schema.json"
     },

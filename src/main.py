@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 import httpx
 from apify import Actor
 
-from .diff import diff_jobs, make_filter, summarize
+from .diff import diff_jobs, make_filter, partial_state, summarize
 from .sources import CompanyRef, SourceError, fetch_jobs, parse_company
 
 MAX_COMPANIES = 500
@@ -111,9 +111,14 @@ async def main() -> None:
                 limited = result.event_charge_limit_reached and result.charged_count < len(records)
                 pushed_total += result.charged_count if limited else len(records)
                 if limited:
-                    # State is NOT saved for this company, so the next run reports these changes again.
+                    # Save what was delivered; the next run reports only the rows that were cut off.
+                    delivered = max(result.charged_count, 0)
+                    await store.set_value(ref.state_key, partial_state(new_state, previous, out[delivered:]))
                     stopped_by_limit = True
-                    summary[ref.key] = {**summarize(visible), 'isBaseline': is_baseline, 'partial': True}
+                    summary[ref.key] = {
+                        **summarize(visible), 'isBaseline': is_baseline, 'partial': True,
+                        'deliveredRows': delivered, 'undeliveredRows': len(records) - delivered,
+                    }
                     break
 
             await store.set_value(ref.state_key, new_state)
@@ -126,5 +131,6 @@ async def main() -> None:
         if errors:
             msg += f', {len(errors)} input/board errors (see SUMMARY)'
         if stopped_by_limit:
-            msg += '. Stopped early: your maximum cost per run was reached. Raise it to check the remaining companies.'
+            msg += ('. Stopped early because your maximum cost per run was reached; '
+                    'the next run continues with the rows that were not delivered')
         await Actor.set_status_message(msg + '.', is_terminal=True)

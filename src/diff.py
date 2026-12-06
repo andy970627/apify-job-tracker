@@ -116,3 +116,21 @@ def summarize(items: list[dict]) -> dict:
                 totals['new'] += 1
                 by_dept[dept]['new'] += 1
     return {'totals': totals, 'byDepartment': dict(sorted(by_dept.items()))}
+
+
+def partial_state(new_state: dict, previous_state: dict | None, unpushed: list[dict]) -> dict:
+    """State to save when only part of a company's output could be delivered.
+
+    Delivered rows are treated as reported. Rows that were not delivered keep
+    their previous state, so the next run reports exactly those again:
+    an undelivered 'new' job stays unknown, an undelivered 'closed' job stays listed.
+    """
+    prev_jobs = (previous_state.get('jobs') or {}) if isinstance(previous_state, dict) else {}
+    jobs = dict(new_state['jobs'])
+    for it in unpushed:
+        jid = it['jobId']
+        if it['status'] == 'new':
+            jobs.pop(jid, None)
+        elif it['status'] == 'closed' and jid in prev_jobs:
+            jobs[jid] = prev_jobs[jid]
+    return {**new_state, 'jobs': jobs}
