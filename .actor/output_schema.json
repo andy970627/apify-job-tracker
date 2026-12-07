@@ -5,12 +5,14 @@
         "jobs": {
             "title": "Job changes",
             "description": "One row per job with status new, open or closed.",
-            "template": "{{links.apiDefaultDatasetUrl}}/items"
+            "template": "{{links.apiDefaultDatasetUrl}}/items",
+            "type": "string"
         },
         "summary": {
             "title": "Summary by company and department",
             "description": "Open, new and closed counts per company and per department, plus any input or board errors.",
-            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY",
+            "type": "string"
         }
     }
 }

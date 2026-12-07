@@ -8,15 +8,25 @@
             "type": "array",
             "description": "One company per line. Use greenhouse:<board>, lever:<site>, ashby:<board>, or paste the careers page URL (boards.greenhouse.io/..., jobs.lever.co/..., jobs.ashbyhq.com/...).",
             "editor": "stringList",
-            "prefill": ["greenhouse:stripe", "ashby:ashby", "lever:leverdemo"]
+            "prefill": [
+                "greenhouse:stripe",
+                "ashby:ashby",
+                "lever:leverdemo"
+            ]
         },
         "outputMode": {
             "title": "Output",
             "type": "string",
             "description": "\"Only changes\" returns jobs that are new or closed since the previous run. \"All jobs\" returns every open job (with its status) plus jobs that closed.",
             "editor": "select",
-            "enum": ["changes", "all"],
-            "enumTitles": ["Only changes (new + closed)", "All jobs"],
+            "enum": [
+                "changes",
+                "all"
+            ],
+            "enumTitles": [
+                "Only changes (new + closed)",
+                "All jobs"
+            ],
             "default": "changes"
         },
         "skipBaselineOutput": {
@@ -47,7 +57,8 @@
         "remoteOnly": {
             "title": "Remote jobs only",
             "type": "boolean",
-            "default": false
+            "default": false,
+            "description": "Only output jobs marked remote by the job board, or whose location contains \"remote\"."
         },
         "includeDescription": {
             "title": "Include job description",
@@ -65,5 +76,7 @@
             "pattern": "^[a-zA-Z0-9-]{1,63}$"
         }
     },
-    "required": ["companies"]
+    "required": [
+        "companies"
+    ]
 }
