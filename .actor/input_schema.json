@@ -9,24 +9,25 @@
             "description": "One company per line. Use greenhouse:<board>, lever:<site>, ashby:<board>, or paste the careers page URL (boards.greenhouse.io/..., jobs.lever.co/..., jobs.ashbyhq.com/...).",
             "editor": "stringList",
             "prefill": [
-                "greenhouse:stripe",
-                "ashby:ashby",
+                "greenhouse:discord",
+                "ashby:linear",
                 "lever:leverdemo"
             ]
         },
         "outputMode": {
             "title": "Output",
             "type": "string",
-            "description": "\"Only changes\" returns jobs that are new or closed since the previous run. \"All jobs\" returns every open job (with its status) plus jobs that closed.",
+            "description": "\"All jobs\" returns every open job labeled new or open, plus jobs that closed since the previous run. \"Only changes\" returns just the new and closed jobs, which is the cheapest option for scheduled runs. When you save a task or schedule for daily tracking, pick \"Only changes\". If nothing changed, the run returns no rows and you pay only the per-company fee.",
             "editor": "select",
             "enum": [
                 "changes",
                 "all"
             ],
             "enumTitles": [
-                "Only changes (new + closed)",
-                "All jobs"
+                "Only changes (new + closed), cheapest for schedules",
+                "All jobs, each labeled new / open / closed"
             ],
+            "prefill": "all",
             "default": "changes"
         },
         "skipBaselineOutput": {
