@@ -2,7 +2,7 @@
     "actorSpecification": 1,
     "name": "ats-job-change-tracker",
     "title": "ATS Job Change Tracker: Greenhouse, Lever & Ashby",
-    "description": "Monitor company careers pages on Greenhouse, Lever and Ashby. Each run returns only new and closed job postings since the last run, plus hiring counts per department. Uses the official public job-board APIs.",
+    "description": "Returns one row per new or closed job posting (title, department, location, salary, URL, status) for companies on Greenhouse, Lever and Ashby, compared with the previous run. Input: board names or careers URLs. Official public APIs, no login.",
     "version": "0.1",
     "buildTag": "latest",
     "defaultMemoryMbytes": 256,

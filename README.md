@@ -72,6 +72,16 @@ One row per job:
 
 `salary` is filled only when the company publishes it (Lever salary ranges, Ashby compensation summaries). Closed jobs keep the details from the last time they were seen and get a `closedAt` time.
 
+## Use with AI agents (MCP)
+
+AI assistants such as Claude, ChatGPT or Cursor can call this Actor as a tool through the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp). Ask in plain language, for example: *"Which jobs did Linear and Discord post or close since yesterday?"* The agent fills in:
+
+- `companies`: an array such as `["ashby:linear", "greenhouse:discord"]` (careers URLs also work);
+- `outputMode`: `"changes"` (the API default) for only new and closed jobs, or `"all"` for every open job;
+- optional filters `keywords`, `departments`, `locations`, `remoteOnly`.
+
+Keep `stateStoreName` the same between calls so each call compares with the previous one. The run is billed to the token the agent uses, and the per-run spending limit applies, so an agent can't run up an unexpected bill.
+
 ## Pricing
 
 Pay per event, with no monthly fee:
