@@ -6,7 +6,7 @@
         "companies": {
             "title": "Companies",
             "type": "array",
-            "description": "One company per line. Use greenhouse:<board>, lever:<site>, ashby:<board>, or paste the careers page URL (boards.greenhouse.io/..., jobs.lever.co/..., jobs.ashbyhq.com/...).",
+            "description": "Companies to check, one per line. Format: greenhouse:<board>, lever:<site> or ashby:<board>, or the careers page URL (boards.greenhouse.io/<board>, jobs.lever.co/<site>, jobs.ashbyhq.com/<board>). Pass many companies in one run; up to 500.",
             "editor": "stringList",
             "prefill": [
                 "greenhouse:discord",
@@ -71,7 +71,7 @@
         "stateStoreName": {
             "title": "Tracker name",
             "type": "string",
-            "description": "Name of the key-value store that remembers what each company had last time. Use different names to run separate trackers with separate histories.",
+            "description": "Name of the key-value store that remembers what each company had last time. Use different names to run separate trackers with separate histories. Runs with the same name compare against each other, so keep the name the same between scheduled or repeated calls.",
             "editor": "textfield",
             "default": "job-tracker-state",
             "pattern": "^[a-zA-Z0-9-]{1,63}$"
